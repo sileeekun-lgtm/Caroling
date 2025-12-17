@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: black;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+button {
+    padding: 20px 60px;
+    font-size: 28px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+#gcashPage {
+    display: none;
+    text-align: center;
+}
+
+#gcashPage img {
+    width: 320px;
+    margin-top: 20px;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+    <button onclick="openGift()">click mo toh</button>
+</div>
+
+<!-- GCASH -->
+<div id="gcashPage" class="page">
+    <h1>Merry Christmas</h1>
+    <img src="https://i.postimg.cc/7Ldxj6fg/2e9c08da-819f-473a-9f94-70f0a75ca610.jpg">
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" preload="auto" loop>
+    <source src="last_christmas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openGift() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("gcashPage").style.display = "flex";
+
+    const music = document.getElementById("bgMusic");
+    music.volume = 1.0;
+    music.play().catch(err => {
+        alert("Music blocked. Click anywhere on the page.");
+        console.log(err);
+    });
+
+    startSnow();
+}
+
+function startSnow() {
+    for (let i = 0; i < 80; i++) {
+        let snow = document.createElement("div");
+        snow.className = "snow";
+        snow.innerHTML = "❄";
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        snow.style.fontSize = (Math.random() * 22 + 10) + "px";
+        document.body.appendChild(snow);
+    }
+}
+</script>
+
+</body>
+</html>
